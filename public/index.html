@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Plan a lower-exposure, lower-emission day."><title>SmogWise · your household air plan</title><link rel="stylesheet" href="style.css"><script type="module" src="app.mjs"></script></head>
+<body><main class="shell">
+<header><div class="brand"><i aria-hidden="true"></i> SMOGWISE</div><div class="pill">HOUSEHOLD AIR PLANNER</div></header>
+<section class="hero"><p class="eyebrow">A plan for winter smog</p><h1>Breathe easier.<br><em>Travel smarter.</em></h1><p>Turn an air-quality reading into a practical plan for home, outdoor time and the trips you can replace.</p></section>
+<div class="grid"><form id="inputs" class="panel"><h2>Your day</h2>
+<label for="city">City</label><select id="city"></select>
+<div class="buttons"><button id="live" type="button" class="secondary">Load model estimate</button><button id="demo" type="button" class="secondary">Try a sample</button></div>
+<p class="tiny" id="source" role="status">Enter a local reading or load a city estimate.</p>
+<div class="pair"><div><label for="aqi">AQI reading</label><input type="number" id="aqi" min="0" max="500" step="1" placeholder="e.g. 185" required></div><div><label for="scale">Reporting scale</label><select id="scale"><option value="india">India CPCB</option><option value="us">U.S. AQI</option></select></div></div>
+<label class="check"><input type="checkbox" id="sensitive"> Someone in the household is sensitive to air pollution</label>
+<label class="check"><input type="checkbox" id="filter"> We have a particle air cleaner</label>
+<label for="travel">Usual travel</label><select id="travel"><option value="car">Solo car</option><option value="other">Shared ride, transit, walking or other</option></select>
+<fieldset id="distance"><legend>Trips you can replace</legend><div class="pair"><div><label for="km">One-way km</label><input type="number" id="km" min="0" max="300" step="0.1" value="5"></div><div><label for="days">Round trips / week</label><input type="number" id="days" min="0" max="7" step="1" value="2"></div></div></fieldset>
+<button type="submit" class="primary">Build my plan</button><p class="tiny">No accounts or precise location. In AI mode, only a risk category and approved action labels go to Gemini.</p></form>
+<section class="panel" id="result" aria-labelledby="plan-title"><p class="eyebrow">Personal action plan</p><h2 id="plan-title">Small changes, clearer choices.</h2><p id="output-status" role="status">Add a reading to see a plan.</p><div id="cards"></div><div id="impact" hidden></div></section></div>
+<footer><p>General information, not medical advice. City estimates are modelled, not station readings or indoor measurements. Follow local advisories.</p><p>Sources: <a href="https://airquality.cpcb.gov.in/AQI_India/" target="_blank" rel="noopener">CPCB</a> · <a href="https://www.airnow.gov/aqi/aqi-basics/" target="_blank" rel="noopener">AirNow</a> · <a href="https://www.epa.gov/wildfires/indoor-air-filtration" target="_blank" rel="noopener">US EPA</a> · <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">Open-Meteo / CAMS</a></p></footer>
+</main></body></html>
